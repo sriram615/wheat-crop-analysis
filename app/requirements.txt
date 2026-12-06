@@ -1,0 +1,9 @@
+# Tested with Python 3.13, torch 2.15, torchvision 0.29, streamlit 1.68 (CPU).
+torch>=2.2
+torchvision>=0.17
+streamlit>=1.50
+pillow>=10
+pandas>=2
+numpy
+fpdf2>=2.7
+groq>=0.9

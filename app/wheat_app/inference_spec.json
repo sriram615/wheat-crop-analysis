@@ -1,0 +1,212 @@
+{
+ "spec_version": "2.0",
+ "created": "2026-12-06",
+ "sources_checked": [
+  "notebooks/Yellow Rust 19 Test Evaluation.ipynb (NB04, cells 2-5)",
+  "notebooks/Yellow Rust 19 Controlled Experiments.ipynb (NB03, cell 4)",
+  "Drive models/yellowrust19/convnext_tiny_highres_v1/config.json",
+  "Drive models/yellowrust19/convnext_tiny_baseline_v1/class_map.json",
+  "Drive reports/yellowrust19/final_test_evaluation_v1/final_evaluation_summary.json",
+  "Drive notebooks/07_Final_Multisource_Four_Class_Training.ipynb (NB07 cells 2, 6, 9, 11, 13, 16; run of 6 Dec 2026)",
+  "Drive models/multisource_four_class/convnext_tiny_multisource_four_class_v2/app_export/inference_spec_v2.json",
+  "Drive reports/multisource_four_class/convnext_tiny_multisource_four_class_v2/RESULTS.md and locked_test_comparison_v1_vs_v2.csv"
+ ],
+ "common": {
+  "architecture": "torchvision.models.convnext_tiny(weights=None); model.classifier[2] = nn.Linear(768, num_classes)",
+  "checkpoint_format": "torch.save dict; weights under key 'model_state_dict'; metadata under 'config'; load with torch.load(path, map_location='cpu', weights_only=False) ONLY after the SHA-256 check passes (file is a pickle)",
+  "normalization": {
+   "mean": [
+    0.485,
+    0.456,
+    0.406
+   ],
+   "std": [
+    0.229,
+    0.224,
+    0.225
+   ]
+  },
+  "pad_rgb": [
+   124,
+   116,
+   104
+  ],
+  "pad_rgb_note": "round(mean*255); same value in all notebooks",
+  "resize_rule": "Per model, see models.<key>.preprocessing_pipeline. letterbox_shrink (YellowRust19): img.convert('RGB'), img.thumbnail((W, H), LANCZOS) (shrink only), paste centred on a WxH pad_rgb canvas at ((W-w)//2, (H-h)//2). v2_cache_fit (four-class v2): see models.four_class.preprocessing_rule.",
+  "tensor": "transforms.ToTensor() then transforms.Normalize(mean, std); add batch dim",
+  "output": "softmax(logits.float() / softmax_temperature, dim=1); temperature is 1.0 when a model has none; index order = class_names",
+  "precision_note": "Notebook evaluation used fp16 autocast on a CUDA GPU. The app runs fp32 on CPU, so expect small probability differences (usually third decimal place or smaller)."
+ },
+ "models": {
+  "four_class": {
+   "role": "primary screen",
+   "model_version": "v2",
+   "run_id": "convnext_tiny_multisource_four_class_v2",
+   "checkpoint_drive_path": "Wheat_Crop_Analysis/models/multisource_four_class/convnext_tiny_multisource_four_class_v2/app_export/model_v2.pt",
+   "checkpoint_drive_file_id": "1zxyCH1_aYoKg5xrMk20zMS121B_Ktyd0",
+   "checkpoint_bytes": 111359235,
+   "checkpoint_sha256": "fa76670141957af3ebc8d018e55b823bf53030a733967c6d20ccc2d1e5db21b7",
+   "checkpoint_sha256_source": "NB07 app export, inference_spec_v2.json (created 2026-12-06T08:05:40Z)",
+   "manifest_sha256": "60f0681a0c3995e4f5fcce57adf01be2a8627c91af1b398d0fe293fdc52cdac3",
+   "expected_checkpoint_metadata": {
+    "config.run_id": "convnext_tiny_multisource_four_class_v2",
+    "config.classes": [
+     "healthy",
+     "yellow_rust",
+     "septoria",
+     "other_wheat_condition"
+    ],
+    "config.image_size": 320,
+    "class_names": [
+     "healthy",
+     "yellow_rust",
+     "septoria",
+     "other_wheat_condition"
+    ],
+    "temperature": 0.6033947467803955,
+    "low_confidence_threshold": 0.3,
+    "selected_epoch": 6,
+    "model_state_dict['classifier.2.weight'].shape": [
+     4,
+     768
+    ]
+   },
+   "class_names": [
+    "healthy",
+    "yellow_rust",
+    "septoria",
+    "other_wheat_condition"
+   ],
+   "display_names": {
+    "healthy": "Healthy",
+    "yellow_rust": "Yellow (stripe) rust",
+    "septoria": "Septoria",
+    "other_wheat_condition": "Other wheat condition"
+   },
+   "class_order_source": "NB07 cell 2 CLASS_NAMES; repeated in model_v2.pt class_names and config.classes",
+   "input_width": 320,
+   "input_height": 320,
+   "tensor_shape": [
+    1,
+    3,
+    320,
+    320
+   ],
+   "exif_transpose": true,
+   "preprocessing_pipeline": "v2_cache_fit",
+   "preprocessing_rule": "In-memory copy of NB07 cache_one (JPEG draft to >=2048 px, EXIF transpose, RGB, LANCZOS shrink to long side <=1024 and short side <=512, JPEG quality 95 round trip), then LetterboxFit(320): resize so the long side is 320 (enlarge or shrink) with BICUBIC, centre on a 320x320 canvas filled with pad_rgb; ToTensor; ImageNet Normalize.",
+   "softmax_temperature": 0.6033947467803955,
+   "low_confidence_threshold": 0.3,
+   "decision": "label = argmax of softmax(logits / temperature); if the top score < low_confidence_threshold, show 'not sure' with the scores. Temperature and threshold were chosen on validation only. The v1 0.88 yellow rust rule does not apply to v2.",
+   "reported_metrics": {
+    "locked_test_accuracy_v2": {
+     "kaggle_2387": 0.979,
+     "yellowrust19_817": 0.956,
+     "ethiopia_82": 0.988,
+     "zenodo_jic_74": 0.973,
+     "web_photos_35": 0.486,
+     "mean_of_source_tests": 0.974
+    },
+    "locked_test_accuracy_v1_same_images": {
+     "kaggle_2387": 0.982,
+     "yellowrust19_817": 0.01,
+     "ethiopia_82": 0.0,
+     "zenodo_jic_74": 0.73,
+     "web_photos_35": 0.371,
+     "mean_of_source_tests": 0.43
+    },
+    "leave_one_source_out": {
+     "ethiopia": {
+      "accuracy": 0.5,
+      "balanced_accuracy": 0.446
+     },
+     "zenodo_jic": {
+      "accuracy": 0.757,
+      "balanced_accuracy": 0.761
+     }
+    },
+    "web_photos_per_class_correct": {
+     "yellow_rust": "4/9",
+     "septoria": "1/9",
+     "healthy": "4/7",
+     "other_wheat_condition": "9/10"
+    },
+    "web_photos_ece": 0.477,
+    "caveat": "Source test sets come from the same four datasets used for training. The leave-one-source-out and web-photo results are the better guide to unseen farms: 0.50 to 0.76 and 0.49. Scores are overconfident on web photos (ECE 0.477); the 0.30 'not sure' threshold rarely triggers."
+   }
+  },
+  "yr19_severity": {
+   "role": "optional separate output: YellowRust19 dataset-specific host-response category",
+   "run_id": "convnext_tiny_highres_v1",
+   "checkpoint_drive_path": "Wheat_Crop_Analysis/models/yellowrust19/convnext_tiny_highres_v1/best_macro_f1.pt",
+   "checkpoint_drive_file_id": "1DYEBiJFRVuc33OxRtAc-Yoach07p-QSc",
+   "checkpoint_bytes": 334145202,
+   "checkpoint_sha256": "06b9a789e8d474068454369a2cf409f12b960f87c24597873e1b7d9730bf68b9",
+   "checkpoint_sha256_source": "final_evaluation_summary.json (NB04) and, independently, NB06 initialization_checkpoint_sha256 in kaggle_test_completion.json",
+   "expected_checkpoint_metadata": {
+    "config.run_id": "convnext_tiny_highres_v1",
+    "config.input_width_height": [
+     896,
+     128
+    ],
+    "best_epoch": 8,
+    "split_manifest_sha256": "a402ca75012558480c1d080311dbcf98a738598a5006a1d4200fb594aa2e1288",
+    "model_state_dict['classifier.2.weight'].shape": [
+     6,
+     768
+    ]
+   },
+   "class_names": [
+    "Immune",
+    "R",
+    "MR",
+    "MR-MS",
+    "MS",
+    "S"
+   ],
+   "display_names": {
+    "Immune": "Immune",
+    "R": "Resistant (R)",
+    "MR": "Moderately resistant (MR)",
+    "MR-MS": "Moderately resistant to moderately susceptible (MR-MS)",
+    "MS": "Moderately susceptible (MS)",
+    "S": "Susceptible (S)"
+   },
+   "class_order_source": "NB04 cell 2 CLASS_NAMES; NB03 cell 2 CLASS_NAMES; matches Drive class_map.json (saved by NB02 in convnext_tiny_baseline_v1). highres_v1 has no class_map.json of its own, and its checkpoint config does not store class_names, so NB04 asserts only the 6-output head shape.",
+   "input_width": 896,
+   "input_height": 128,
+   "tensor_shape": [
+    1,
+    3,
+    128,
+    896
+   ],
+   "exif_transpose": false,
+   "exif_note": "NB02, NB03 and NB04 did NOT apply exif_transpose (Image.open then convert('RGB')). For exact parity with the locked test, do not transpose. See open item 2 in INFERENCE_SPEC.md.",
+   "decision_policy": "plain argmax; no threshold exists",
+   "reported_metrics": {
+    "split": "locked YellowRust19 test, 817 images / 812 groups, evaluated once",
+    "accuracy": 0.7466340269277846,
+    "macro_f1": 0.6878723484255551,
+    "weighted_f1": 0.7470174364634501
+   },
+   "wording_rules": [
+    "Label as a YellowRust19-dataset category estimate, not a percentage of disease or a % chance of each grade.",
+    "Do not show it as validated outside the YellowRust19 source (Haymana/Ankara field area); Ethiopia zero-shot specificity was 0.195."
+   ],
+   "preprocessing_pipeline": "letterbox_shrink"
+  }
+ },
+ "confidence_cutoff": {
+  "status": "validated on validation only (NB07 cell 11)",
+  "four_class_low_confidence_threshold": 0.3,
+  "rule": "Four-class v2 only: if the top calibrated score is below 0.30, report 'not sure' with the scores. It did not trigger on the validation set and is not a safety net for unfamiliar photos. No cutoff for the YellowRust19 model."
+ },
+ "forbidden": [
+  "choosing thresholds or cutoffs from any test set",
+  "hard-coding /content/drive paths in app code; use configurable paths",
+  "combining metrics from different tasks into one headline score",
+  "the v1 0.88 yellow rust threshold with the v2 model",
+  "changing the temperature or low-confidence threshold from test results"
+ ]
+}

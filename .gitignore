@@ -1,0 +1,46 @@
+# Whitelist: ignore everything at the top level, then allow only the project files.
+/*
+!/.gitignore
+!/README.md
+!/app/
+!/notebooks/
+!/reports/
+!/web_test/
+!/inference_spec_v2.json
+!/01_YellowRust19_Lineage_Dedup_and_Splits.ipynb
+!/Yellow Rust 19 Kaggle Setup and Audit.ipynb
+!/Model Experiments and Evaluation.ipynb
+!/Wheat Phase 1 Dataset Audit.ipynb
+!/Wheat Crop Analysis — Phase 1 & 2 Technical Report.pdf
+
+# Secrets: never commit
+.env
+!.env.example
+secrets.toml
+app_config.json
+*.key
+*.pem
+
+# Model weights and large binaries (download from Google Drive, see README)
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.npz
+*.zip
+
+# Environments, caches, logs
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.log
+*.log.*
+.DS_Store
+
+# Third-party web photos: re-download from the URLs in web_test/web_images.csv
+/web_test/images/
+/web_test/contact_sheet.jpg

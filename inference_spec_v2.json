@@ -1,0 +1,47 @@
+{
+  "model_version": "v2",
+  "run_id": "convnext_tiny_multisource_four_class_v2",
+  "architecture": "torchvision.models.convnext_tiny (4-class head)",
+  "checkpoint_file": "model_v2.pt",
+  "checkpoint_sha256": "fa76670141957af3ebc8d018e55b823bf53030a733967c6d20ccc2d1e5db21b7",
+  "class_names": [
+    "healthy",
+    "yellow_rust",
+    "septoria",
+    "other_wheat_condition"
+  ],
+  "preprocessing": {
+    "exif_transpose": true,
+    "convert": "RGB",
+    "resize": "scale so the longer side is 320 px (enlarge or shrink), bicubic",
+    "pad_to": [
+      320,
+      320
+    ],
+    "pad_rgb": [
+      124,
+      116,
+      104
+    ],
+    "normalize_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalize_std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "postprocessing": {
+    "softmax_temperature": 0.6033947467803955,
+    "decision": "argmax of softmax(logits / temperature)",
+    "low_confidence_threshold": 0.3,
+    "low_confidence_rule": "if the top calibrated score is below the threshold, report \"not sure\" with the scores",
+    "chosen_on": "validation only"
+  },
+  "replaces_v1_yellow_rust_threshold_policy": true,
+  "manifest_sha256": "60f0681a0c3995e4f5fcce57adf01be2a8627c91af1b398d0fe293fdc52cdac3",
+  "created_at_utc": "2026-12-06T08:05:40.055966+00:00"
+}

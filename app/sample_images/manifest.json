@@ -1,0 +1,101 @@
+{
+  "note": "Held-out test images from the project's own split (never used for training or tuning). Downloaded file-by-file from the public Kaggle datasets kushagra3204/wheat-plant-diseases and tolgahayit/yellowrust19-yellow-rust-disease-in-wheat. Check each dataset's licence before redistributing.",
+  "images": [
+    {
+      "file": "kaggle_four_class/data__train__Healthy__healthy_465.png",
+      "group": "kaggle_four_class",
+      "dataset_path": "data/train/Healthy/healthy_465.png",
+      "dataset_label": "Healthy"
+    },
+    {
+      "file": "kaggle_four_class/data__train__Healthy__healthy_649.png",
+      "group": "kaggle_four_class",
+      "dataset_path": "data/train/Healthy/healthy_649.png",
+      "dataset_label": "Healthy"
+    },
+    {
+      "file": "kaggle_four_class/data__train__Yellow Rust__yellow_rust_551.png",
+      "group": "kaggle_four_class",
+      "dataset_path": "data/train/Yellow Rust/yellow_rust_551.png",
+      "dataset_label": "Yellow rust"
+    },
+    {
+      "file": "kaggle_four_class/data__train__Yellow Rust__yellow_rust_666.png",
+      "group": "kaggle_four_class",
+      "dataset_path": "data/train/Yellow Rust/yellow_rust_666.png",
+      "dataset_label": "Yellow rust"
+    },
+    {
+      "file": "kaggle_four_class/data__train__Septoria__septoria_466.png",
+      "group": "kaggle_four_class",
+      "dataset_path": "data/train/Septoria/septoria_466.png",
+      "dataset_label": "Septoria"
+    },
+    {
+      "file": "kaggle_four_class/data__train__Septoria__septoria_985.png",
+      "group": "kaggle_four_class",
+      "dataset_path": "data/train/Septoria/septoria_985.png",
+      "dataset_label": "Septoria"
+    },
+    {
+      "file": "kaggle_four_class/data__test__brown_rust_test__brown_rust_test_15.png",
+      "group": "kaggle_four_class",
+      "dataset_path": "data/test/brown_rust_test/brown_rust_test_15.png",
+      "dataset_label": "Other (Brown Rust)"
+    },
+    {
+      "file": "kaggle_four_class/data__test__stem_fly_test__stem_fly_4.png",
+      "group": "kaggle_four_class",
+      "dataset_path": "data/test/stem_fly_test/stem_fly_4.png",
+      "dataset_label": "Other (Stem Fly)"
+    },
+    {
+      "file": "kaggle_four_class/data__train__Leaf Blight__leaf_blight_412.png",
+      "group": "kaggle_four_class",
+      "dataset_path": "data/train/Leaf Blight/leaf_blight_412.png",
+      "dataset_label": "Other (Leaf Blight)"
+    },
+    {
+      "file": "kaggle_four_class/data__train__Mildew__mildew_502.png",
+      "group": "kaggle_four_class",
+      "dataset_path": "data/train/Mildew/mildew_502.png",
+      "dataset_label": "Other (Mildew)"
+    },
+    {
+      "file": "yellowrust19/RAW__RAW__0__904.jpg",
+      "group": "yellowrust19",
+      "dataset_path": "RAW/RAW/0/904.jpg",
+      "dataset_label": "YellowRust19 Immune"
+    },
+    {
+      "file": "yellowrust19/RAW__RAW__R__555.jpg",
+      "group": "yellowrust19",
+      "dataset_path": "RAW/RAW/R/555.jpg",
+      "dataset_label": "YellowRust19 R"
+    },
+    {
+      "file": "yellowrust19/RAW__RAW__MR__201.jpg",
+      "group": "yellowrust19",
+      "dataset_path": "RAW/RAW/MR/201.jpg",
+      "dataset_label": "YellowRust19 MR"
+    },
+    {
+      "file": "yellowrust19/RAW__RAW__MRMS__29.jpg",
+      "group": "yellowrust19",
+      "dataset_path": "RAW/RAW/MRMS/29.jpg",
+      "dataset_label": "YellowRust19 MR-MS"
+    },
+    {
+      "file": "yellowrust19/RAW__RAW__MS__67 (6).jpg",
+      "group": "yellowrust19",
+      "dataset_path": "RAW/RAW/MS/67 (6).jpg",
+      "dataset_label": "YellowRust19 MS"
+    },
+    {
+      "file": "yellowrust19/RAW__RAW__S__225.jpg",
+      "group": "yellowrust19",
+      "dataset_path": "RAW/RAW/S/225.jpg",
+      "dataset_label": "YellowRust19 S"
+    }
+  ]
+}

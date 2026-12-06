@@ -1,0 +1,51 @@
+model,image,fmt,actual,nb_pred,app_pred,nb_conf,app_conf,max_abs_diff
+four_class_v2,RAW__RAW__0__904.jpg,JPEG,healthy,yellow_rust,yellow_rust,0.5287,0.5296,0.0009463410689544705
+four_class_v2,RAW__RAW__MRMS__29.jpg,JPEG,yellow_rust,yellow_rust,yellow_rust,0.9914,0.9914,6.441381835919913e-06
+four_class_v2,RAW__RAW__MR__201.jpg,JPEG,yellow_rust,yellow_rust,yellow_rust,0.9902,0.9902,2.1383230590865665e-05
+four_class_v2,RAW__RAW__MS__67 (6).jpg,JPEG,yellow_rust,yellow_rust,yellow_rust,0.9927,0.9927,3.108153533881719e-06
+four_class_v2,RAW__RAW__R__555.jpg,JPEG,yellow_rust,yellow_rust,yellow_rust,0.9844,0.9843,3.187241363522553e-05
+four_class_v2,RAW__RAW__S__225.jpg,JPEG,yellow_rust,yellow_rust,yellow_rust,0.992,0.992,1.5178349167584843e-06
+four_class_v2,data__test__brown_rust_test__brown_rust_test_15.png,PNG,other_wheat_condition,other_wheat_condition,other_wheat_condition,0.5917,0.5924,0.0007884508542633228
+four_class_v2,data__test__stem_fly_test__stem_fly_4.png,JPEG,other_wheat_condition,other_wheat_condition,other_wheat_condition,0.9938,0.9938,8.428153717042128e-07
+four_class_v2,data__train__Healthy__healthy_465.png,JPEG,healthy,healthy,healthy,0.9902,0.9902,8.645046997046713e-06
+four_class_v2,data__train__Healthy__healthy_649.png,JPEG,healthy,healthy,healthy,0.9911,0.9911,1.1103889017106613e-06
+four_class_v2,data__train__Leaf Blight__leaf_blight_412.png,PNG,other_wheat_condition,other_wheat_condition,other_wheat_condition,0.866,0.8659,6.699360885620287e-05
+four_class_v2,data__train__Mildew__mildew_502.png,PNG,other_wheat_condition,other_wheat_condition,other_wheat_condition,0.9914,0.9914,1.0174263763373936e-05
+four_class_v2,data__train__Septoria__septoria_985.png,PNG,septoria,septoria,septoria,0.993,0.993,2.0313154601714345e-06
+four_class_v2,data__train__Yellow Rust__yellow_rust_551.png,PNG,yellow_rust,yellow_rust,yellow_rust,0.9934,0.9934,1.6097823333782735e-05
+four_class_v2,data__train__Yellow Rust__yellow_rust_666.png,PNG,yellow_rust,yellow_rust,yellow_rust,0.9935,0.9935,2.110694885204545e-06
+four_class_v2,hea_01_commons.jpg,JPEG,healthy,other_wheat_condition,other_wheat_condition,0.9672,0.9673,8.220399398806144e-05
+four_class_v2,hea_02_inat401413486p0.jpg,JPEG,healthy,other_wheat_condition,other_wheat_condition,0.9569,0.9567,0.00010847771377564541
+four_class_v2,hea_03_inat364691942p0.jpg,JPEG,healthy,healthy,healthy,0.9916,0.9916,4.5160675044009224e-07
+four_class_v2,hea_04_inat289055651p0.jpg,JPEG,healthy,healthy,healthy,0.9763,0.9763,2.3719325256355006e-05
+four_class_v2,hea_05_inat372670390p0.jpg,JPEG,healthy,other_wheat_condition,other_wheat_condition,0.9129,0.9126,0.00032997282104496595
+four_class_v2,hea_06_inat286617853p0.jpg,JPEG,healthy,healthy,healthy,0.8782,0.8788,0.0005103276443481075
+four_class_v2,hea_07_inat367153908p0.jpg,JPEG,healthy,healthy,healthy,0.9927,0.9927,1.0025084686282604e-05
+four_class_v2,oth_01_commons.jpg,JPEG,other_wheat_condition,other_wheat_condition,other_wheat_condition,0.9949,0.9949,7.764497375495338e-06
+four_class_v2,oth_03_commons.jpg,JPEG,other_wheat_condition,other_wheat_condition,other_wheat_condition,0.9943,0.9943,7.1479194641010935e-06
+four_class_v2,oth_04_inat169810329p0.jpg,JPEG,other_wheat_condition,other_wheat_condition,other_wheat_condition,0.9876,0.9877,1.5080323028549003e-05
+four_class_v2,oth_05_inat386063423p0.jpg,JPEG,other_wheat_condition,other_wheat_condition,other_wheat_condition,0.992,0.992,1.0546978694201369e-06
+four_class_v2,oth_06_inat105536561p0.jpg,JPEG,other_wheat_condition,other_wheat_condition,other_wheat_condition,0.994,0.994,1.3786661529513466e-05
+four_class_v2,oth_07_inat219378921p1.jpg,JPEG,other_wheat_condition,other_wheat_condition,other_wheat_condition,0.9885,0.9885,7.11039276124481e-06
+four_class_v2,oth_08_inat109197234p2.jpg,JPEG,other_wheat_condition,healthy,healthy,0.6693,0.6444,0.02485238077697749
+four_class_v2,oth_10_inat159908675p1.jpg,JPEG,other_wheat_condition,other_wheat_condition,other_wheat_condition,0.7203,0.7221,0.001749459385833707
+four_class_v2,oth_11_inat159908675p5.jpg,JPEG,other_wheat_condition,other_wheat_condition,other_wheat_condition,0.9919,0.9919,6.341796874975714e-06
+four_class_v2,oth_12_commons.png,PNG,other_wheat_condition,septoria,septoria,0.9791,0.9791,5.130615539528094e-06
+four_class_v2,sep_02_commons.jpg,JPEG,septoria,other_wheat_condition,other_wheat_condition,0.9926,0.9926,2.926734619135285e-05
+four_class_v2,sep_03_inat60781368p0.jpg,JPEG,septoria,other_wheat_condition,other_wheat_condition,0.65,0.6508,0.0007319469825745051
+four_class_v2,sep_04_inat60781368p1.jpg,JPEG,septoria,other_wheat_condition,other_wheat_condition,0.9907,0.9907,3.6993713379285253e-06
+four_class_v2,sep_05_inat83157290p0.jpg,JPEG,septoria,other_wheat_condition,other_wheat_condition,0.9922,0.9922,3.869231414821428e-06
+four_class_v2,sep_06_inat83157290p5.jpg,JPEG,septoria,other_wheat_condition,other_wheat_condition,0.9941,0.9942,2.0977463378923922e-05
+four_class_v2,sep_07_inat83157290p6.jpg,JPEG,septoria,septoria,septoria,0.9081,0.9081,0.00010548140130042793
+four_class_v2,sep_08_inat148514889p3.png,PNG,septoria,other_wheat_condition,other_wheat_condition,0.991,0.991,5.064176635705131e-06
+four_class_v2,sep_09_inat168186446p9.jpg,JPEG,septoria,other_wheat_condition,other_wheat_condition,0.9836,0.9836,1.0847918701206716e-05
+four_class_v2,sep_10_inat168186446p11.jpg,JPEG,septoria,other_wheat_condition,other_wheat_condition,0.9931,0.9931,8.818413696265459e-06
+four_class_v2,yr_02_commons.jpg,JPEG,yellow_rust,other_wheat_condition,other_wheat_condition,0.9902,0.9902,1.4421046447776753e-05
+four_class_v2,yr_03_inat155626617p0.jpg,JPEG,yellow_rust,other_wheat_condition,other_wheat_condition,0.9009,0.9013,0.0003490212295532702
+four_class_v2,yr_04_inat161111587p0.jpg,JPEG,yellow_rust,yellow_rust,yellow_rust,0.959,0.959,2.6103233337404497e-05
+four_class_v2,yr_05_inat168490492p0.jpg,JPEG,yellow_rust,yellow_rust,yellow_rust,0.9527,0.9526,3.701880874629193e-05
+four_class_v2,yr_06_inat168490492p2.jpg,JPEG,yellow_rust,other_wheat_condition,other_wheat_condition,0.9928,0.9928,9.153539276107736e-06
+four_class_v2,yr_07_inat168490492p6.jpg,JPEG,yellow_rust,other_wheat_condition,other_wheat_condition,0.9868,0.9868,3.66034576415597e-05
+four_class_v2,yr_08_inat168490492p7.jpg,JPEG,yellow_rust,other_wheat_condition,other_wheat_condition,0.8952,0.8951,2.992169158932967e-05
+four_class_v2,yr_09_inat168490492p8.jpg,JPEG,yellow_rust,yellow_rust,yellow_rust,0.9914,0.9914,1.611659164424406e-05
+four_class_v2,yr_10_inat168490492p9.jpg,JPEG,yellow_rust,yellow_rust,yellow_rust,0.9919,0.9919,6.328987884551829e-06

@@ -1,0 +1,17 @@
+model,image,fmt,actual,nb_argmax,app_argmax,app_policy,nb_policy,app_p_yr,nb_p_yr,max_abs_diff
+four_class,data/test/brown_rust_test/brown_rust_test_15.png,PNG,other_wheat_condition,yellow_rust,yellow_rust,other_wheat_condition,other_wheat_condition,0.693,0.6943,0.0012661218643188477
+four_class,data/test/stem_fly_test/stem_fly_4.png,JPEG,other_wheat_condition,other_wheat_condition,other_wheat_condition,other_wheat_condition,other_wheat_condition,0.0,0.0,4.76837158203125e-07
+four_class,data/train/Healthy/healthy_465.png,JPEG,healthy,healthy,healthy,healthy,healthy,0.0,0.0,4.410743713378906e-06
+four_class,data/train/Healthy/healthy_649.png,JPEG,healthy,healthy,healthy,healthy,healthy,0.0011,0.0011,0.0006531476974487305
+four_class,data/train/Leaf Blight/leaf_blight_412.png,PNG,other_wheat_condition,yellow_rust,yellow_rust,other_wheat_condition,other_wheat_condition,0.827,0.8267,0.00029921531677246094
+four_class,data/train/Mildew/mildew_502.png,PNG,other_wheat_condition,other_wheat_condition,other_wheat_condition,other_wheat_condition,other_wheat_condition,0.0,0.0,2.384185791015625e-07
+four_class,data/train/Septoria/septoria_466.png,PNG,septoria,septoria,septoria,septoria,septoria,0.0001,0.0001,2.834247425198555e-06
+four_class,data/train/Septoria/septoria_985.png,PNG,septoria,septoria,septoria,septoria,septoria,0.0,0.0,2.384185791015625e-07
+four_class,data/train/Yellow Rust/yellow_rust_551.png,PNG,yellow_rust,yellow_rust,yellow_rust,yellow_rust,yellow_rust,0.9998,0.9998,1.1920928955078125e-06
+four_class,data/train/Yellow Rust/yellow_rust_666.png,PNG,yellow_rust,yellow_rust,yellow_rust,yellow_rust,yellow_rust,0.9994,0.9994,1.0728836059570312e-06
+yr19,RAW/RAW/0/904.jpg,JPEG,Immune,MR,MR,,,,,5.168654024600983e-05
+yr19,RAW/RAW/MRMS/29.jpg,JPEG,MR-MS,MR-MS,MR-MS,,,,,2.1457672119140625e-06
+yr19,RAW/RAW/MR/201.jpg,JPEG,MR,MR-MS,MR-MS,,,,,0.0006221532821655273
+yr19,RAW/RAW/MS/67 (6).jpg,JPEG,MS,MS,MS,,,,,0.0015156865119934082
+yr19,RAW/RAW/R/555.jpg,JPEG,R,R,R,,,,,0.0003027617931365967
+yr19,RAW/RAW/S/225.jpg,JPEG,S,S,S,,,,,1.1920928955078125e-07

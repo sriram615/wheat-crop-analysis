@@ -1,0 +1,5 @@
+{
+  "four_class_checkpoint": "checkpoints/four_class_v2/model_v2.pt",
+  "yr19_checkpoint": "checkpoints/yellowrust19/best_macro_f1.pt",
+  "max_upload_mb": 20
+}
