@@ -128,8 +128,8 @@ def gallery(rs):
 
 
 def architecture():
-    fig, ax = plt.subplots(figsize=(13, 5.2))
-    ax.set_xlim(0, 13); ax.set_ylim(-0.15, 5.2); ax.axis("off")
+    fig, ax = plt.subplots(figsize=(13, 7.4))
+    ax.set_xlim(0, 13); ax.set_ylim(-0.2, 7.45); ax.axis("off")
 
     def box(x, y, w, h, title, sub="", color=BLUE, dashed=False):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.12",
@@ -139,38 +139,54 @@ def architecture():
             ax.text(x + w / 2, y + h - 0.62, sub, ha="center", va="top", fontsize=8.6, color=MUTED,
                     linespacing=1.4)
 
-    def arrow(x1, y1, x2, y2, dashed=False):
-        ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>", mutation_scale=13,
-                                     color=MUTED, lw=1.4, ls="--" if dashed else "-"))
+    def arrow(x1, y1, x2, y2, dashed=False, color=MUTED, both=False):
+        ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="<|-|>" if both else "-|>",
+                                     mutation_scale=13, color=color, lw=1.4, ls="--" if dashed else "-"))
 
-    y, h = 2.55, 1.75
-    box(0.15, y, 1.55, h, "Photo", "upload or\ncamera")
+    # Top row: what the user touches and the web layer
+    ty, th = 5.25, 1.3
+    box(0.15, ty, 2.2, th, "Phone or browser", "take or choose a photo\nhttp://localhost:8000")
+    box(2.85, ty, 2.75, th, "React screens", "app/web_dist\nEnglish, Hindi, Punjabi")
+    box(6.1, ty, 2.55, th, "FastAPI backend", "app/api\nruns on this computer")
+    box(9.15, ty, 3.7, th, "Chat (optional)", "Groq language model; gets a text\nsummary of the result, never the photo",
+        color=GREEN, dashed=True)
+    arrow(2.35, ty + th / 2, 2.85, ty + th / 2, both=True)
+    arrow(5.6, ty + th / 2, 6.1, ty + th / 2, both=True)
+    arrow(8.65, ty + th / 2, 9.15, ty + th / 2, dashed=True, color=GREEN, both=True)
+    arrow(7.375, ty, 7.375, 4.72)
+
+    # wheat_app: how a photo is scored
+    ax.add_patch(FancyBboxPatch((0.05, -0.1), 12.9, 4.82, boxstyle="round,pad=0.02,rounding_size=0.15",
+                                fc="none", ec=GRID, lw=1.4))
+    ax.text(0.2, 4.5, "wheat_app/  (the model code, same steps as the notebooks)", fontsize=9.5,
+            color=MUTED, fontweight="bold")
+    y, h = 2.45, 1.75
+    box(0.15, y, 1.55, h, "Photo", "from the\nscreen")
     box(2.05, y, 1.85, h, "Photo check", "EXIF rotate, crop\nquality warnings\nupload limits")
     box(4.25, y, 1.75, h, "Preprocess", "letterbox to\n320 × 320\nImageNet norm")
     box(6.35, y, 1.95, h, "ConvNeXt-Tiny v2", "4 classes: healthy,\nyellow rust, Septoria,\nother condition")
-    box(8.65, y, 1.95, h, "Calibration", "temperature 0.60\n\"not sure\" when\ntop score < 0.30")
-    box(10.95, y, 1.9, h, "Result", "class + scores\nGrad-CAM heatmap\nPDF card, CSV")
+    box(8.65, y, 1.95, h, "Calibration", "temperature scaling\nsays \"not sure\"\nif not confident")
+    box(10.95, y, 1.9, h, "Result + advice", "class, how sure\nwhat to do (EN/HI/PA)\nGrad-CAM, PDF, CSV")
     for x1, x2 in [(1.7, 2.05), (3.9, 4.25), (6.0, 6.35), (8.3, 8.65), (10.6, 10.95)]:
         arrow(x1, y + h / 2, x2, y + h / 2)
 
-    box(6.35, 0.25, 4.25, 1.55, "Optional extras", "whole-photo leaf scan · unknown-photo check\n"
+    box(6.35, 0.25, 4.25, 1.5, "Optional extras", "unknown-photo check · whole-photo leaf scan\n"
         "YellowRust19 host-response category (6 classes)", color=MUTED, dashed=True)
-    arrow(7.3, y, 7.3, 1.8, dashed=True)
+    arrow(7.3, y, 7.3, 1.75, dashed=True)
     arrow(10.6, 1.0, 11.9, y, dashed=True)
 
-    box(2.05, 0.25, 3.95, 1.55, "Vision second opinion (optional)",
-        "general vision model on Groq, photo sent\nonly on button press → agree / disagree flag",
+    box(2.05, 0.25, 3.95, 1.5, "AI second opinion (optional)",
+        "general vision model on Groq; photo sent\nonly when tapped → agree / disagree flag",
         color=GREEN, dashed=True)
-    arrow(2.9, y, 2.9, 1.8, dashed=True)
-    ax.plot([4.0, 4.0, 12.45, 12.45], [0.25, 0.0, 0.0, 1.0], color=GREEN, lw=1.4, ls="--")
-    arrow_g = FancyArrowPatch((12.45, 1.0), (12.45, y), arrowstyle="-|>", mutation_scale=13, color=GREEN,
-                              lw=1.4, ls="--")
-    ax.add_patch(arrow_g)
-    ax.text(12.5, 0.55, "flag shown\nnext to result", fontsize=8.2, color=GREEN, va="center")
+    arrow(2.9, y, 2.9, 1.75, dashed=True)
+    ax.plot([4.0, 4.0, 12.45, 12.45], [0.25, 0.05, 0.05, 1.0], color=GREEN, lw=1.4, ls="--")
+    ax.add_patch(FancyArrowPatch((12.45, 1.0), (12.45, y), arrowstyle="-|>", mutation_scale=13, color=GREEN,
+                                 lw=1.4, ls="--"))
+    ax.text(12.38, 0.55, "flag shown\nnext to result", fontsize=8.2, color=GREEN, va="center", ha="right")
 
-    ax.text(0.15, 4.95, "How a photo is scored", fontsize=13, fontweight="bold")
-    ax.text(0.15, 4.6, "Solid: always runs.  Dashed: optional.  Chat (also optional) sees only a text summary "
-            "of the result.", fontsize=9, color=MUTED)
+    ax.text(0.15, 7.15, "How the app works", fontsize=13, fontweight="bold")
+    ax.text(0.15, 6.8, "Solid: always runs.  Dashed: optional.  Green: sent to Groq, only when the user asks.",
+            fontsize=9, color=MUTED)
     fig.savefig(OUT / "architecture.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
 

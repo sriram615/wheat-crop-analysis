@@ -66,6 +66,15 @@ dataset's held-out test photos:
 - Not tested in real fields.
 - Always confirm with your Krishi Vigyan Kendra (KVK) or an agronomist before spraying.
 
+## How it works
+
+![How the app works](docs/figures/architecture.png)
+
+The screens run in your browser or phone and send the photo to a small FastAPI backend on the same computer.
+The backend checks the photo, scores it with the ConvNeXt-Tiny v2 model, says "not sure" when it isn't confident
+enough, and returns the result with advice. Only the optional chat and AI second opinion send anything to Groq,
+and only when you ask.
+
 ## Project layout
 
 ```
