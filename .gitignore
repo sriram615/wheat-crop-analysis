@@ -6,12 +6,13 @@
 !/notebooks/
 !/reports/
 !/web_test/
+!/docs/
 !/inference_spec_v2.json
-!/01_YellowRust19_Lineage_Dedup_and_Splits.ipynb
-!/Yellow Rust 19 Kaggle Setup and Audit.ipynb
-!/Model Experiments and Evaluation.ipynb
-!/Wheat Phase 1 Dataset Audit.ipynb
-!/Wheat Crop Analysis — Phase 1 & 2 Technical Report.pdf
+
+# Local-only folders (also covered by /* above; listed so the intent is clear)
+/archive/
+/weights/
+/app_*preview/
 
 # Secrets: never commit
 .env
