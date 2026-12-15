@@ -1,0 +1,41 @@
+// Words used only by the React screens. Farmer-facing words have Hindi and Punjabi; please have a
+// native speaker check them. Advice, the second opinion and chat wording come from the backend
+// (wheat_app/i18n.py), so they are edited there, not here.
+export const UI: Record<string, { en: string; hi?: string; pa?: string }> = {
+  nav_check: { en: "Check a leaf", hi: "पत्ती जाँचें", pa: "ਪੱਤਾ ਜਾਂਚੋ" },
+  nav_batch: { en: "Many photos", hi: "कई फ़ोटो", pa: "ਕਈ ਫ਼ੋਟੋਆਂ" },
+  nav_research: { en: "Results dashboard" },
+  nav_about: { en: "About the model" },
+  take_photo: { en: "Take a photo", hi: "फ़ोटो खींचें", pa: "ਫ਼ੋਟੋ ਖਿੱਚੋ" },
+  choose_photo: { en: "Choose from gallery", hi: "गैलरी से चुनें", pa: "ਗੈਲਰੀ ਤੋਂ ਚੁਣੋ" },
+  drop_here: { en: "or drag a photo here", hi: "या फ़ोटो यहाँ खींचकर छोड़ें", pa: "ਜਾਂ ਫ਼ੋਟੋ ਇੱਥੇ ਖਿੱਚ ਕੇ ਛੱਡੋ" },
+  checking: { en: "Checking the leaf…", hi: "पत्ती जाँची जा रही है…", pa: "ਪੱਤਾ ਜਾਂਚਿਆ ਜਾ ਰਿਹਾ ਹੈ…" },
+  check_another: { en: "Check another leaf", hi: "दूसरी पत्ती जाँचें", pa: "ਹੋਰ ਪੱਤਾ ਜਾਂਚੋ" },
+  try_sample: { en: "No photo? Try a sample leaf", hi: "फ़ोटो नहीं है? नमूना पत्ती आज़माएँ", pa: "ਫ਼ੋਟੋ ਨਹੀਂ? ਨਮੂਨਾ ਪੱਤਾ ਵਰਤੋ" },
+  how_sure: { en: "How sure", hi: "कितना पक्का", pa: "ਕਿੰਨਾ ਪੱਕਾ" },
+  sure_high: { en: "Fairly sure", hi: "काफ़ी पक्का", pa: "ਕਾਫ਼ੀ ਪੱਕਾ" },
+  sure_mid: { en: "Somewhat sure", hi: "कुछ हद तक पक्का", pa: "ਕੁਝ ਹੱਦ ਤੱਕ ਪੱਕਾ" },
+  sure_low: { en: "Unsure", hi: "पक्का नहीं", pa: "ਪੱਕਾ ਨਹੀਂ" },
+  photo_problem: { en: "Photo problem", hi: "फ़ोटो में कमी", pa: "ਫ਼ੋਟੋ ਵਿੱਚ ਕਮੀ" },
+  retake_tip: { en: "Take a closer, sharper photo of one leaf in daylight.", hi: "दिन की रोशनी में एक पत्ती की पास से, साफ़ फ़ोटो लें।", pa: "ਦਿਨ ਦੀ ਰੌਸ਼ਨੀ ਵਿੱਚ ਇੱਕ ਪੱਤੇ ਦੀ ਨੇੜਿਓਂ, ਸਾਫ਼ ਫ਼ੋਟੋ ਲਓ।" },
+  scan_changed: { en: "The whole-photo scan changed the result", hi: "पूरी फ़ोटो की जाँच से नतीजा बदला", pa: "ਪੂਰੀ ਫ਼ੋਟੋ ਦੀ ਜਾਂਚ ਨਾਲ ਨਤੀਜਾ ਬਦਲਿਆ" },
+  call_kcc: { en: "Call Kisan Call Centre", hi: "किसान कॉल सेंटर पर कॉल करें", pa: "ਕਿਸਾਨ ਕਾਲ ਸੈਂਟਰ ਨੂੰ ਕਾਲ ਕਰੋ" },
+  download_pdf: { en: "Download result (PDF)", hi: "नतीजा डाउनलोड करें (PDF)", pa: "ਨਤੀਜਾ ਡਾਊਨਲੋਡ ਕਰੋ (PDF)" },
+  send: { en: "Send", hi: "भेजें", pa: "ਭੇਜੋ" },
+  advanced: { en: "Advanced details", hi: "विस्तृत जानकारी (Advanced)", pa: "ਵਿਸਤ੍ਰਿਤ ਜਾਣਕਾਰੀ (Advanced)" },
+  advanced_sub: { en: "Scores, heatmaps, crop and rotate, YellowRust19 category, leaf scan" },
+  options: { en: "Options" },
+  error: { en: "Something went wrong", hi: "कुछ गड़बड़ हो गई", pa: "ਕੁਝ ਗੜਬੜ ਹੋ ਗਈ" },
+  your_photo: { en: "Your photo", hi: "आपकी फ़ोटो", pa: "ਤੁਹਾਡੀ ਫ਼ੋਟੋ" },
+  privacy_short: {
+    en: "Your photo is checked on this computer and not saved.",
+    hi: "आपकी फ़ोटो इसी कंप्यूटर पर जाँची जाती है और सेव नहीं होती।",
+    pa: "ਤੁਹਾਡੀ ਫ਼ੋਟੋ ਇਸੇ ਕੰਪਿਊਟਰ 'ਤੇ ਜਾਂਚੀ ਜਾਂਦੀ ਹੈ ਅਤੇ ਸੇਵ ਨਹੀਂ ਹੁੰਦੀ।",
+  },
+  show_what_sent: { en: "What is sent", hi: "क्या भेजा जाता है", pa: "ਕੀ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ" },
+  chat_off: {
+    en: "The chat is off because no Groq API key is set (GROQ_API_KEY in app/.env).",
+    hi: "चैट बंद है क्योंकि Groq API key सेट नहीं है।",
+    pa: "ਚੈਟ ਬੰਦ ਹੈ ਕਿਉਂਕਿ Groq API key ਸੈੱਟ ਨਹੀਂ ਹੈ।",
+  },
+};

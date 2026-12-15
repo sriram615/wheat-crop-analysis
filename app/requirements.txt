@@ -1,9 +1,13 @@
-# Tested with Python 3.13, torch 2.15, torchvision 0.29, streamlit 1.68 (CPU).
+# Tested with Python 3.11 and 3.13 on CPU (torch 2.2 to 2.15).
 torch>=2.2
 torchvision>=0.17
-streamlit>=1.50
 pillow>=10
-pandas>=2
 numpy
 fpdf2>=2.7
 groq>=0.9
+pandas>=2     # only for scripts/parity_check.py
+# Web app: FastAPI backend that serves the built React screens (web_dist/)
+fastapi>=0.110
+uvicorn>=0.27
+python-multipart>=0.0.9
+httpx>=0.27   # only for tests/test_api.py and scripts/api_check.py

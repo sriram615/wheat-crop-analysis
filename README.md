@@ -3,15 +3,22 @@
 **A wheat leaf disease screening tool that is honest about when it might be wrong.**
 
 A university research project. ConvNeXt-Tiny models classify wheat leaf photos as healthy, yellow (stripe) rust,
-Septoria or another wheat condition. A Streamlit app scores new photos with the saved checkpoints, explains each
-answer and warns when the answer should not be trusted.
+Septoria or another wheat condition. A web app (React screens, FastAPI backend) scores new photos with the saved
+checkpoints, explains each answer in English, Hindi or Punjabi, says what to do next, and warns when the answer should
+not be trusted.
 
 > **Research prototype, not a diagnostic tool.** App outputs are model estimates. Confirm any disease with a local
 > agriculture expert before acting on it. See [Limitations and responsible use](#limitations-and-responsible-use).
 
-| Results dashboard | Whole-photo leaf scan | Score many photos | Ask about a result |
-|---|---|---|---|
-| ![Home dashboard](docs/screenshots/home_dashboard.jpg) | ![Leaf scan](docs/screenshots/leaf_scan.jpg) | ![Batch scoring](docs/screenshots/batch.jpg) | ![Chat](docs/screenshots/chat.jpg) |
+| Start screen | Result and what to do | On a phone, in Hindi |
+|---|---|---|
+| ![Start screen](docs/screenshots/react/01_start.jpg) | ![Result for a yellow rust sample](docs/screenshots/react/02_result.jpg) | ![Phone result in Hindi](docs/screenshots/react/04_phone_hindi.jpg) |
+
+| Advanced details: scores and Grad-CAM | Score many photos (with leaf scan) | Results dashboard |
+|---|---|---|
+| ![Advanced details with heatmap](docs/screenshots/react/03_advanced_heatmap.jpg) | ![Batch scoring](docs/screenshots/react/05_batch.jpg) | ![Results dashboard](docs/screenshots/react/06_results_dashboard.jpg) |
+
+All screenshots are from the app running the real v2 model on the held-out sample images in `app/sample_images/`.
 
 ## Key results
 
@@ -47,29 +54,27 @@ Full breakdown, confusion matrices and a failure gallery: **[docs/ERROR_ANALYSIS
 | Photo-quality check | Warns about blur, darkness, glare, low contrast and tiny images; never changes a score | Rules of thumb, not tuned on test data |
 | Whole-photo leaf scan | Scores overlapping squares of field photos and reports a disease found in at least 2 squares | Web photos 0.486 → 0.514 (one field photo fixed) |
 | Unknown-photo check (optional, Notebook 08) | Flags photos far from the training photos in feature space; cautious scores | Flags about 1 in 20 familiar validation photos |
-| **Vision second opinion** (preview build) | A general vision model looks at the same photo on request; the app shows green if it agrees, amber if not | Flagged **14 of 18** v2 mistakes on 35 web photos, with **0 false warnings in 17** correct answers (1 in 21 on all 39) |
+| **Vision second opinion** (optional) | A general vision model looks at the same photo on request; the app shows green if it agrees, amber if not | Flagged **14 of 18** v2 mistakes on 35 web photos, with **0 false warnings in 17** correct answers (1 in 21 on all 39) |
 
 When v2 and the second opinion agree, the shared answer was right in 17 of 21 cases (81%) on the 35 web photos.
 These are public photos the vision model may have seen during its own training, so treat its numbers as optimistic.
 
 ## Features
 
-Implemented in `app/` (Streamlit):
-- **Score one photo:** calibrated scores for all four classes, Grad-CAM heatmap, crop and rotate, photo-quality
-  check, optional YellowRust19 host-response category, one-page **PDF result card** with the checkpoint hashes.
-- **Score many photos:** up to 100 at once, filterable table, **CSV** or **ZIP** export (CSV, README, PDF cards,
-  heatmaps).
-- **Home dashboard:** the results above as charts, sample leaves to try, limits and dataset credits.
-- **Ask about this result (optional):** a Groq-hosted chat that sees only a text summary of the result, never the
-  photo.
-- **Checks:** SHA-256 and metadata check of every checkpoint before loading; 52 checkpoint-free tests; parity check
-  against the notebook's own predictions (50/50 classes matched).
-
-In preview builds, not yet merged into `app/`:
-- **India edition:** English, Hindi and Punjabi interface; "what to do" advice for each class, every tip cited to an
-  Indian public source (ICAR-IIWBR and others); Kisan Call Centre helpline (1800-180-1551); and the vision second
-  opinion above.
-- **Web app:** a FastAPI + React front end that uses the same `wheat_app/` code, so its scores are identical.
+The app in `app/` (React screens served by a FastAPI backend):
+- **Check a leaf (made for farmers):** pick a language, take or choose a photo, and get one big result with how sure
+  the model is, then **What to do**: advice for each class, every tip cited to an Indian public source (ICAR-IIWBR
+  and others), with a Kisan Call Centre (1800-180-1551) button and a one-page **PDF result card**.
+- **English, Hindi and Punjabi** for menus, results, advice and chat answers.
+- **Advanced details:** calibrated scores for all four classes, Grad-CAM heatmap for any class, crop and rotate,
+  photo-quality check, whole-photo leaf scan, optional YellowRust19 host-response category, model ids.
+- **Second opinion and chat (optional, Groq):** the vision second opinion above, and a chat that sees only a text
+  summary of the result, never the photo.
+- **Many photos:** up to 100 at once, filterable table, **CSV** or **ZIP** export (CSV, README, PDF cards, heatmaps).
+- **Results dashboard:** the results above as charts.
+- **Checks:** SHA-256 and metadata check of every checkpoint before loading; 66 checkpoint-free tests (including
+  every API endpoint); parity check against the notebook's own predictions (50/50 classes matched); `api_check.py`
+  confirms the web app gives exactly the same scores as the direct Python code.
 
 ## How it works
 
@@ -97,7 +102,7 @@ Exact model details (class order, preprocessing, calibration and where each valu
 
 | Path | What it is |
 |---|---|
-| [`app/`](app/) | Streamlit app, tests and scripts. Full guide: [`app/README.md`](app/README.md) |
+| [`app/`](app/) | Web app: `api/` (FastAPI), `web_dist/` (built React screens), `frontend/` (React source), `wheat_app/` (model code), tests and scripts. Full guide: [`app/README.md`](app/README.md) |
 | [`notebooks/`](notebooks/) | Experiment notebooks: YellowRust19 setup, dedup and splits, baseline, controlled experiments, locked test, Ethiopia validation, Kaggle four-class training, final multi-source training (07), unknown-photo check and calibration (08) |
 | [`notebooks/phase1_2/`](notebooks/phase1_2/) | Earlier Phase 1 and 2 notebooks: dataset audit, model experiments |
 | [`reports/`](reports/) | Research report and Phase 1 & 2 technical report (PDF) |
@@ -109,7 +114,7 @@ Not included: model weights, raw datasets, virtual environments and API keys.
 
 ## Quick start
 
-Python 3.10 or newer; a CPU is fine.
+Python 3.10 or newer; a CPU is fine. No Node.js is needed to run the app (the built screens are in `app/web_dist/`).
 
 ```bash
 cd app
@@ -131,17 +136,24 @@ Then:
 
 ```bash
 python scripts/verify_checkpoints.py   # checks SHA-256 and metadata before loading
-streamlit run streamlit_app.py
+./run_web.sh                           # then open http://localhost:8000
 ```
 
-**Optional chat.** Copy `app/.env.example` to `app/.env` and add a Groq API key. `.env` is git-ignored; never commit
-it.
+**On a phone:** start it with `.venv/bin/uvicorn api.main:app --host 0.0.0.0 --port 8000` and open
+`http://<computer-ip>:8000` on a phone on the same Wi-Fi. Only on a network you trust: there is no login.
+
+**Optional chat and second opinion.** Copy `app/.env.example` to `app/.env` and add a Groq API key. `.env` is
+git-ignored; never commit it.
+
+**Changing the screens** needs Node 20+ (`cd app/frontend && npm install && npm run build`); see
+[`app/README.md`](app/README.md#change-the-screens). The earlier Streamlit version of the app is in the git history
+(commit `fcc552f`).
 
 ## Reproduce the numbers
 
 ```bash
 cd app
-python -m pytest -q tests                                     # 52 checks, no checkpoints needed
+python -m pytest -q tests                                     # 66 checks, no checkpoints needed
 python scripts/verify_checkpoints.py                         # checkpoint hashes and metadata
 # app vs notebook scores: scripts/parity_check.py, see app/docs/PARITY_CHECK.md (50/50 classes matched)
 python scripts/ood_web_eval.py --web ../web_test              # unknown-photo check on the web photos
@@ -160,7 +172,7 @@ reproduces them; nothing is retuned on test data.
 - **Labels are borderline in places.** Some web labels (for example Septoria nodorum vs Septoria tritici) are hard to
   separate from a photo alone.
 - **Privacy.** Photos are processed in memory and not stored. The chat receives only a text summary. The vision
-  second opinion (preview build) sends a downscaled copy of the photo to Groq, and only when the user presses its
+  second opinion sends a downscaled copy of the photo to Groq, and only when the user presses its
   button.
 - **Data licences.** The datasets are not redistributed. Each has its own licence (below). Several web photos are
   CC BY-NC, so the figures that show them are for non-commercial use with attribution
@@ -171,6 +183,5 @@ reproduces them; nothing is retuned on test data.
 Datasets: Kaggle `kushagra3204/wheat-plant-diseases`; Kaggle `tolgahayit/yellowrust19-yellow-rust-disease-in-wheat`
 (used with the original authors' permission); Kaggle `olyadgetch/wheat-leaf-dataset` (Ethiopia); and the John Innes
 Centre wheat disease images on Zenodo. Check each source's licence before reuse; no commercial rights are assumed.
-The sample gallery in `app/sample_images/` comes from the Kaggle and YellowRust19 test splits. The leaf-scan
-screenshot shows an iNaturalist photo by Pavel Šinkyřík (CC BY-NC). Web photos are credited individually in
+The sample gallery in `app/sample_images/` comes from the Kaggle and YellowRust19 test splits. Web photos are credited individually in
 `web_test/web_images.csv`.

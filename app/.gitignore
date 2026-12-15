@@ -1,5 +1,9 @@
 checkpoints/**/*.pt
 app_config.json
 __pycache__/
-.streamlit/secrets.toml
+.pytest_cache/
 .env
+.venv
+frontend/node_modules/
+*.tsbuildinfo
+web.log

@@ -25,7 +25,7 @@ DEFAULTS = {
     "ood_calibration": "checkpoints/four_class_v2/ood_calibration_v1.npz",
     # Folder with manifest.json and the demo sample images (optional).
     "sample_images_dir": "sample_images",
-    # Max upload size in megabytes (also set in .streamlit/config.toml).
+    # Max upload size in megabytes (enforced by the API).
     "max_upload_mb": 20,
 }
 

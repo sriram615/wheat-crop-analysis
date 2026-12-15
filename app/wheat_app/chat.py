@@ -1,10 +1,9 @@
 """Optional "Ask about this result" chat, answered by a Groq-hosted language model.
 
-Only text is sent: the model's estimate, its scores, the whole-photo scan summary, the
+Only text is sent: the model's estimate, the advice shown on the page, any second opinion, its scores, the whole-photo scan summary, the
 photo-check notes and the documented model limits below, plus the user's questions.
 The photo itself is never sent. The key comes from, in order: the GROQ_API_KEY environment
-variable, a .env file in the app folder (GROQ_API_KEY=...), or .streamlit/secrets.toml
-(GROQ_API_KEY = "..."). With no key the chat is switched off.
+variable, or a .env file in the app folder (GROQ_API_KEY=...). With no key the chat is switched off.
 """
 from __future__ import annotations
 
@@ -42,6 +41,12 @@ text summary below. You may give general background on symptoms, spread and comm
 practices, but say that decisions about treatment or spraying should be confirmed with a local
 agronomist or plant pathologist. Keep answers short (under 150 words unless asked for more), in plain
 language. Politely decline questions unrelated to wheat, plant disease or this app.
+The user is most likely a farmer or student in India. When you mention management, prefer Indian public
+guidance (ICAR-IIWBR Karnal, the Directorate of Plant Protection, state agriculture departments) and point
+them to their nearest Krishi Vigyan Kendra (KVK) or the Kisan Call Centre (1800-180-1551, free) for
+confirmation. Only give a fungicide dose if it appears in the advice shown on the page below; otherwise say
+to ask the KVK. If a second opinion from a vision model is listed below, you may mention whether it agrees,
+but do not treat it as more reliable than the app's estimate.
 
 {MODEL_LIMITS}"""
 
@@ -78,13 +83,6 @@ def read_env_file(path: Path = ENV_FILE) -> dict:
 
 def get_api_key() -> Optional[str]:
     key = os.environ.get("GROQ_API_KEY") or read_env_file().get("GROQ_API_KEY")
-    if key:
-        return key.strip()
-    try:
-        import streamlit as st
-        key = st.secrets.get("GROQ_API_KEY")
-    except Exception:  # no secrets.toml, or not running under Streamlit
-        key = None
     return key.strip() if key else None
 
 
@@ -121,12 +119,16 @@ def result_context(res, four, yr=None) -> str:
     return "\n".join(lines) or "No result available."
 
 
-def build_messages(context: str, history: list[dict]) -> list[dict]:
+def build_messages(context: str, history: list[dict], lang: str = "en") -> list[dict]:
     system = SYSTEM_PROMPT + "\nThe result being discussed:\n" + context
+    if lang != "en":
+        from .i18n import LLM_LANGUAGE
+        system += (f"\nAlways answer in {LLM_LANGUAGE.get(lang, 'English')}, in simple words a farmer would use, "
+                   "unless the user writes in another language. Keep disease and chemical names also in English in brackets.")
     return [{"role": "system", "content": system}] + history[-MAX_HISTORY:]
 
 
-def stream_reply(context: str, history: list[dict], api_key: str) -> Iterator[str]:
+def stream_reply(context: str, history: list[dict], api_key: str, lang: str = "en") -> Iterator[str]:
     """Yield the answer text as it arrives. Raises ChatUnavailable with a message safe to show."""
     try:
         import groq
@@ -137,7 +139,7 @@ def stream_reply(context: str, history: list[dict], api_key: str) -> Iterator[st
         model = model_name()
         extra = {"reasoning_effort": "low"} if model.startswith("openai/gpt-oss") else {}
         stream = client.chat.completions.create(
-            model=model, messages=build_messages(context, history),
+            model=model, messages=build_messages(context, history, lang),
             temperature=0.3, max_completion_tokens=MAX_COMPLETION_TOKENS, stream=True, **extra,
         )
         for chunk in stream:

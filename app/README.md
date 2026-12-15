@@ -1,21 +1,24 @@
 # Wheat leaf disease screening: research prototype app
 
-A small Streamlit app that scores one uploaded wheat leaf photo with the project's saved
-ConvNeXt-Tiny checkpoints. **It does not train anything.** It is a university research
-prototype, not a diagnostic tool.
+A web app that scores wheat leaf photos with the project's saved ConvNeXt-Tiny checkpoints.
+The screens are React; a small FastAPI backend (`api/main.py`) runs the models. **It does not train
+anything.** It is a university research prototype, not a diagnostic tool.
 
 - **Four-class screen, model v2 (always on):** healthy / yellow (stripe) rust / Septoria / other
   wheat condition. Trained in Notebook 07 on four public datasets. Scores are temperature-scaled
   on validation data, and the app says "not sure" when no class reaches 0.30.
 - **YellowRust19 category (optional):** the six YellowRust19 host-response categories
   (Immune, R, MR, MR-MS, MS, S). This is not a disease percentage.
+- **English, Hindi and Punjabi**, "What to do" advice for Indian growers, an optional AI second
+  opinion on the photo and an optional chat about the result.
 
 Exact model details (class order, preprocessing, calibration and their sources) are in
 `wheat_app/inference_spec.json`.
 
 ## 1. Install (once)
 
-Python 3.10 or newer. CPU is fine.
+Python 3.10 or newer. CPU is fine. **No Node.js is needed to run the app**: the built screens are
+in `web_dist/`.
 
 ```bash
 cd app
@@ -56,11 +59,30 @@ size stored inside each checkpoint. The old v1 four-class file (`best_val_macro_
 ## 4. Run
 
 ```bash
-streamlit run streamlit_app.py
+./run_web.sh          # Windows: .venv\Scripts\uvicorn api.main:app --port 8000
 ```
 
-Open the address it prints (usually http://localhost:8501). The first load takes a few seconds
-while the hashes are checked and the models are loaded; after that they stay in memory.
+Open http://localhost:8000. The first load takes a few seconds while the hashes are checked and the
+models are loaded; after that they stay in memory. The YellowRust19 model loads the first time it is used.
+
+**On a phone** on the same Wi-Fi: `.venv/bin/uvicorn api.main:app --host 0.0.0.0 --port 8000` and open
+`http://<computer-ip>:8000` on the phone. Only do this on a network you trust: there is no login.
+
+## Screens
+
+- **Check a leaf** (start screen, made for farmers): pick a language (English, हिन्दी, ਪੰਜਾਬੀ), take or
+  choose a photo (or try a sample leaf), and get one big result with how sure the model is, **What to do**
+  with a Kisan Call Centre button, a PDF card, an optional **second opinion** and an optional chat.
+  Everything technical is under **Advanced details**: options (heatmaps, whole-photo leaf scan,
+  YellowRust19), crop and rotate, all scores, cautious scores, Grad-CAM for any class, leaf-scan
+  pieces, the YellowRust19 scale, photo-check numbers and model ids.
+- **Many photos**: up to 100 photos with a progress bar, summary counts, filter and search, and
+  downloads: a **CSV** (same `prob_*` columns as `predict_cli.py`, plus photo-check columns and each
+  file's SHA-1) or a **ZIP** with the CSV, a README, one PDF card per photo and, if on, heatmaps.
+  Unreadable files get an error row instead of stopping the batch.
+- **Results dashboard**: the reported test results (numbers in `wheat_app/results.py`, copied from
+  `reports/v2/RESULTS_v2_from_colab.md`; `tests/test_home.py` checks them against that report).
+- **About the model**: model status, method, limits, dataset credits and privacy.
 
 ## What the app does
 
@@ -74,18 +96,22 @@ while the hashes are checked and the models are loaded; after that they stay in 
    - scores = softmax(logits / 0.603), the temperature fitted on validation data;
    - result = the highest score, or "not sure" if that score is below 0.30 (chosen on validation;
      it never triggered there, so it rarely fires).
-   The v1 0.88 yellow rust rule is gone; it only applied to the v1 model.
-3. **YellowRust19 category (if ticked)**: convert to RGB with **no** EXIF rotation (as in Notebooks
+3. **YellowRust19 category (if on)**: convert to RGB with **no** EXIF rotation (as in Notebooks
    02 to 04), shrink to fit 896x128, same padding and normalisation, softmax, highest score.
-   Rotate photos before uploading so the leaf runs left to right.
-4. **Heatmaps (Grad-CAM, on by default, sidebar toggle):** which parts of the image most raised
-   the score of the reported class (or any class picked from a menu). Uses the last ConvNeXt stage
-   (a 10x10 grid for the four-class model, 28x4 for YellowRust19). It changes no score and is a
-   visual aid, not a lesion map.
-5. **Sample gallery:** 16 held-out test images from the Kaggle and YellowRust19 test splits
+   Rotate photos so the leaf runs left to right ("Make the leaf horizontal" helps).
+4. **Heatmaps (Grad-CAM):** which parts of the image most raised the score of the reported class
+   (or any class you pick). Uses the last ConvNeXt stage (a 10x10 grid for the four-class model,
+   28x4 for YellowRust19). It changes no score and is a visual aid, not a lesion map.
+5. **Photo-quality check:** warns about blur, very dark or bright photos, low contrast, large pure
+   black or white areas, and very small images (`wheat_app/quality.py`, general rules of thumb, not
+   tuned on any test set). It never blocks scoring or changes a score.
+6. **Crop or rotate:** with no adjustment the original file is scored unchanged, so scores still
+   match the notebooks. With an adjustment, both models score the image as shown, and the PDF card
+   says it was adjusted.
+7. **PDF result card:** one A4 page with the photo, heatmap, scores, photo check, the limits and the
+   checkpoint hashes (`wheat_app/report.py`).
+8. **Sample leaves:** 16 held-out test images from the Kaggle and YellowRust19 test splits
    (`sample_images/`, listed in `manifest.json`).
-6. **Scale guide (YellowRust19):** a six-step Immune → S strip with the top category highlighted.
-7. Shows the scores for every class, the limits of each model, and the padded image each model sees.
 
 ### Unknown-photo check and cautious scores (Notebook 08, optional file)
 
@@ -99,30 +125,39 @@ If `checkpoints/four_class_v2/ood_calibration_v1.npz` from Notebook 08 is presen
   class never changes; only how sure the app claims to be.
 
 Nothing is retrained and no test split or web photo was used to choose these values. The file is NumPy data loaded
-without pickle and is refused if it was made for a different checkpoint. Without it the app works as before.
-Evaluate once on the web photos with `python scripts/ood_web_eval.py --web ../web_test` (writes
-`docs/OOD_WEB_EVAL.md`). CSV exports gain `status`, `unfamiliar_photo`, `unknown_photo_score` and `cautious_prob_*`.
+without pickle and is refused if it was made for a different checkpoint. Without it the app works as before
+(`/api/status` shows `"ood": {"on": false}`). Evaluate once on the web photos with
+`python scripts/ood_web_eval.py --web ../web_test` (writes `docs/OOD_WEB_EVAL.md`).
 
-### Phase 1 additions (6 Dec 2026)
+### Whole-photo leaf scan
 
-The app has three pages (left sidebar): **Home**, **Score one photo** and **Score many photos**.
+Turn on **Scan the whole photo for leaves** (Advanced details, or on the Many photos screen) for whole-plant or
+field photos. The photo is cut into overlapping squares (1/2 and 3/4 of the short side, 50% overlap, at most 40),
+each square goes through the same v2 preprocessing and calibrated four-class model, and yellow rust or Septoria is
+reported when at least 2 squares score it at 0.70 or more. Otherwise the normal estimate stands.
+Code: `wheat_app/leafscan.py`, tests: `tests/test_leafscan.py`. On the 35 web photos it changed one answer
+(yr_08, a field photo, now correct): accuracy 0.486 to 0.514. About 1.5 s extra per photo on a fast CPU.
 
-- **Home (landing page and dashboard):** introduction, quick start buttons, headline numbers, a results dashboard (v1 vs v2 by test set, unseen datasets, web photos by class, training data), how it works, sample leaves to try, limits and dataset credits. Numbers live in `wheat_app/results.py`, copied from `reports/v2/RESULTS_v2_from_colab.md`; `tests/test_home.py` checks them against that report.
+### Languages and "What to do" advice
 
-- **Photo-quality check:** warns about blur, very dark or bright photos, low contrast, large
-  pure black or white areas, and very small images. These are general photography rules of thumb
-  (`wheat_app/quality.py`), not tuned on any project test set. They never block scoring or change a score.
-- **Crop or rotate the photo** (single-photo page): rotate in 90 degree steps, trim each edge, or
-  "Make the leaf horizontal" for the YellowRust19 strip. With no adjustment the original file is
-  scored unchanged, so scores still match the notebooks. With an adjustment, both models score the
-  image as shown, and the PDF card says it was adjusted.
-- **PDF result card:** one A4 page with the photo, heatmap, scores, photo check, the limits and the
-  checkpoint hashes (`wheat_app/report.py`, needs `fpdf2`).
-- **Batch scoring:** up to 100 photos at once with a progress bar, summary counts, a filterable
-  table with thumbnails and a detail view. Download a **CSV** (same `prob_*` columns as
-  `predict_cli.py`, plus photo-check columns and each file's SHA-1) or a **ZIP** with the CSV,
-  a README, one PDF card per photo and, if ticked, Grad-CAM images. Unreadable files get an error
-  row instead of stopping the batch. Results stay in the browser session only.
+Menus, results and advice are in English, Hindi and Punjabi (`frontend/src/lib/ui-strings.ts`,
+`wheat_app/i18n.py`). The advice for each result (`wheat_app/advice.py`) cites Indian public sources
+(ICAR-IIWBR Karnal, the Directorate of Plant Protection, the Kisan Call Centre 1800-180-1551 and the KVK
+portal); doses are only given where such a source states them, otherwise it says to ask the local KVK.
+The Hindi and Punjabi text was written for this prototype and should be checked by a native speaker and an
+agronomist before real use.
+
+### Ask about this result (chat) and second opinion (both optional)
+
+Both use Groq and the same key. Get a key at console.groq.com, copy `.env.example` to `.env` in the app
+folder, put the key after `GROQ_API_KEY=` and restart. The `GROQ_API_KEY` environment variable also works.
+Without a key both are switched off. `.env` is in `.gitignore`; never share it.
+
+- **Chat** (`wheat_app/chat.py`, default model `openai/gpt-oss-120b`, change with `WHEAT_CHAT_MODEL`): explains
+  the result, the diseases and the model's limits, in the selected language. Only text is sent.
+- **Second opinion** (`wheat_app/vision.py`, default `qwen/qwen3.8-27b`, change with `WHEAT_VISION_MODEL`):
+  a general vision model looks at the photo and the app says whether it agrees. It never changes the
+  app's scores.
 
 ## How good is it?
 
@@ -144,19 +179,23 @@ Scores are well calibrated on the source tests (ECE 0.01 to 0.02) but overconfid
 
 ## Privacy and retention
 
-Uploaded images are processed in memory by the computer running the app. They are not written
-to disk, logged or sent elsewhere, and Streamlit usage statistics are switched off
-(`.streamlit/config.toml`). If you host the app on a server, images are sent to that server.
+Photos are processed in memory by the computer running the app. The API keeps only the last few
+results in memory (for the heatmap, PDF, chat and second-opinion buttons); nothing is written to disk.
+Two exceptions, both only when you press them: **Ask about this result** sends your questions and a text
+summary of the result (never the photo) to Groq, and **Get a second opinion** sends a smaller copy of the
+photo (up to 1024 px) to Groq's vision model. If you host the app on a server, photos are sent to that server.
 
 ## Checks
 
 ```bash
-python -m pytest -q tests      # 42 checks, no real checkpoints needed
+.venv/bin/python -m pytest -q tests          # no real checkpoints needed (stand-in weights)
+.venv/bin/python scripts/api_check.py        # real weights: API scores == direct Python code path
 ```
 
-They confirm the preprocessing tensors are identical to the Notebook 07 and Notebook 04 code
-(copied verbatim into the tests), the temperature and "not sure" rule, upload rejections, and that
-a checkpoint with a wrong hash, the wrong class order, the wrong temperature, or the v1 run id is refused.
+The tests confirm the preprocessing tensors are identical to the Notebook 07 and Notebook 04 code
+(copied verbatim into the tests), the temperature and "not sure" rule, upload rejections, that a
+checkpoint with a wrong hash, the wrong class order, the wrong temperature or the v1 run id is refused,
+and that every API endpoint the screens use works (`tests/test_api.py`).
 
 ### Parity check with the real checkpoint
 
@@ -170,56 +209,49 @@ python scripts/parity_check.py --images path/to/web_test/images \
 python scripts/predict_cli.py path/to/img1.jpg --yr19 --csv scores.csv
 ```
 
-Scores should agree to about the third decimal place (the notebook used fp16 on a GPU). This only
-reproduces numbers already reported; do not use it to change thresholds or models.
+## Change the screens
+
+Needs Node 20+: `cd frontend && npm install && npm run dev` (opens on :5173 and talks to the API
+on :8000). `npm run build` rebuilds `web_dist/`, which is what `run_web.sh` serves.
+
+- `src/pages/` one file per screen; `src/components/` the cards (result, advice, chat, ...)
+- `src/components/ui/` buttons, cards, switches: change the look here
+- `src/index.css` colours and fonts; `src/lib/classes.ts` the colour per disease
+- `src/lib/ui-strings.ts` menu and button words in each language; advice, second opinion and chat
+  words are in `wheat_app/i18n.py` and `wheat_app/advice.py`
+- `src/lib/api.ts` + `src/lib/types.ts` must match `api/main.py`
 
 ## Files
 
 ```
-streamlit_app.py              page navigation
-app_pages/home.py             landing page and results dashboard
-wheat_app/results.py          reported results shown on Home
-app_pages/single_photo.py     score one photo (crop/rotate, photo check, heatmaps, PDF card)
-app_pages/batch.py            score many photos (CSV and ZIP export)
-wheat_app/ui.py               shared model loading and sidebar
+run_web.sh                    starts the app on http://localhost:8000
+api/main.py                   FastAPI backend: wraps wheat_app/ and serves web_dist/
+web_dist/                     the built React screens (no Node needed to run)
+frontend/                     React + TypeScript source (Vite, Tailwind); only to change the screens
 wheat_app/scoring.py          scores one or many images; CSV and ZIP export
+wheat_app/models.py           hash check, checkpoint checks, calibrated inference, "not sure" rule
+wheat_app/preprocessing.py    upload checks and notebook-exact preprocessing (v2 and YellowRust19)
+wheat_app/gradcam.py          Grad-CAM heatmaps
+wheat_app/leafscan.py         whole-photo leaf scan
+wheat_app/ood.py              unknown-photo check and cautious scores (Notebook 08 file)
 wheat_app/quality.py          photo-quality warnings
 wheat_app/adjust.py           crop and rotate helper
 wheat_app/report.py           PDF result card
-wheat_app/ood.py              unknown-photo check and cautious scores (Notebook 08 file)
-scripts/ood_web_eval.py       one-off evaluation of that check on the web photos
+wheat_app/advice.py           "What to do" advice with sources (English, Hindi, Punjabi)
+wheat_app/i18n.py             translated result, advice and chat words
+wheat_app/chat.py             optional chat (Groq)
+wheat_app/vision.py           optional second opinion (Groq vision model)
+wheat_app/results.py          reported results shown on the dashboard
 wheat_app/config.py           where paths come from (config file / env vars / defaults)
-wheat_app/preprocessing.py    upload checks and notebook-exact preprocessing (v2 and YellowRust19)
-wheat_app/models.py           hash check, checkpoint checks, calibrated inference, "not sure" rule
-wheat_app/gradcam.py          Grad-CAM heatmaps
 wheat_app/inference_spec.json verified model spec, version 2.0
 scripts/verify_checkpoints.py hash and metadata check
 scripts/predict_cli.py        score files from the command line
 scripts/parity_check.py       compare app scores with the notebook's prediction CSV
+scripts/api_check.py          compare API scores with the direct code path (real weights)
+scripts/ood_web_eval.py       one-off evaluation of the unknown-photo check on the web photos
 tests/                        checkpoint-free tests
 checkpoints/                  put the downloaded .pt files here (not included)
 ```
 
-## Whole-photo leaf scan (added 6 Dec 2026)
-
-Tick **Scan the whole photo for leaves** (single photo) or **Scan each whole photo for leaves** (batch) for
-whole-plant or field photos. The photo is cut into overlapping squares (1/2 and 3/4 of the short side, 50% overlap,
-at most 40), each square goes through the same v2 preprocessing and calibrated four-class model, and yellow rust or
-Septoria is reported when at least 2 squares score it at 0.70 or more. Otherwise the normal estimate stands.
-Code: `wheat_app/leafscan.py`, tests: `tests/test_leafscan.py`. No retraining, no new model download.
-On the 35 web photos it changed one answer (yr_08, a field photo, now correct): accuracy 0.486 to 0.514
-(39 photos: 0.538 to 0.564). About 1.5 s extra per photo on a fast CPU, more on a 2-core laptop.
-Most remaining web misses are single-leaf close-ups, which a leaf finder cannot fix.
-
-## Ask about this result (chat, added 6 Dec 2026)
-
-Under each single-photo result there is an optional chat that explains the result, the diseases and the model's
-limits. It uses a language model hosted by Groq (default `openai/gpt-oss-120b`; change with the
-`WHEAT_CHAT_MODEL` environment variable). Code: `wheat_app/chat.py`, tests: `tests/test_chat.py`.
-
-Setup: get a key at console.groq.com, then copy `.env.example` to `.env` in the app folder and put the key
-after `GROQ_API_KEY=`, and restart the app. The `GROQ_API_KEY` environment variable or `.streamlit/secrets.toml`
-also work. Without a key the chat is switched off. `.env` and `secrets.toml` are in `.gitignore`; never share them.
-
-Privacy: only a text summary of the result (estimate, scores, scan and photo-check notes) and your questions are
-sent to Groq. The photo is never sent. The sidebar privacy note says this.
+The earlier Streamlit version of this app is in the git history (commit `fcc552f`, files
+`app/streamlit_app.py`, `app/app_pages/`, `app/wheat_app/ui.py`).
